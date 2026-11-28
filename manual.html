@@ -198,8 +198,12 @@ thead th{white-space:normal}
 /* Card Count Pro: blue blackjack felt with chip gold */
 :root{--accent:#c8961a;--accent-ink:#8a5f00;--on-accent:#1a1300;--new-bg:#fbf3dc;--new-line:#ecd394;--bar:#0f3354;--on-bar:#f4eedc}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081c31;--surface:#0d2640;--raise:#12304f;--line:#22456a;--ink:#f1ece0;--mut:#a9bfd4;--accent:#f3c531;--accent-ink:#f3c531;--on-accent:#1a1300;--bar:#081c31;--on-bar:#f4eedc;--new-bg:#2a2410;--new-line:#5c4c17}}
-.sitenav{display:flex;gap:6px;flex:none;margin-right:14px}.sitenav a{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--accent-ink);padding:6px 10px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}.sitenav a:hover{background:var(--raise)}
-@media (max-width:620px){.sitenav{order:2;margin-right:0}}
+.sitenav{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding:7px 16px;background:var(--bar);scrollbar-width:none;justify-content:center}
+.sitenav::-webkit-scrollbar{display:none}
+.sitenav a{color:#b8c9dc;font:600 13px/1 Mulish,system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none}
+.sitenav a:hover{color:#f4eedc;background:#1a4066}
+.sitenav a[aria-current="page"]{background:#f3c531;color:#1a1300}
+@media (max-width:620px){.sitenav{justify-content:flex-start}}
 .shot{border-radius:14px}
 .shot img{width:280px;border-radius:14px}
 .shot.wide img{width:min(420px,100%)}
@@ -214,8 +218,10 @@ figure{max-width:300px}
 </head>
 <body>
 <header class="top" id="topbar">
+  <nav class="sitenav" aria-label="cardcountpro.com">
+    <a href="./">← Home</a><a href="manual.html" aria-current="page">Manual</a><a href="privacy.html">Privacy</a><a href="mailto:support@johnbobapps.com">Contact</a><a href="https://johnbobapps.com">JohnBobApps</a>
+  </nav>
   <div class="top-in">
-    <nav class="sitenav" aria-label="Site"><a href="./">‹ Open the app</a><a href="https://johnbobapps.com">JohnBobApps</a></nav>
     <a class="brand" href="#top"><b>Card Count Pro</b><span>User Manual · v1.0</span></a>
     <div class="search" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
